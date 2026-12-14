@@ -1,0 +1,104 @@
+# FE-Project_web 構造メモ
+
+FE-Project（不連続ガラーキン法 (DGM) のライブラリ FElib と、それを用いた大気モデル SCALE-DG）を紹介する Web サイトのソース。
+
+- 公開 URL: https://ywkawai.github.io/FE-Project_web/
+- 本体リポジトリ: https://github.com/ywkawai/FE-Project
+- GitHub リモート: `ywkawai/FE-Project_web`（`master` ブランチ）
+
+## 技術スタック
+
+- 静的サイトジェネレータ **Jekyll**（`~> 4.1.1`）、テーマ `minima`（`~> 2.5`）、プラグイン `jekyll-feed`
+- Markdown エンジン: kramdown（数式は MathJax v3）
+- Ruby: 3.1.3（`.ruby-version`）
+- `_config.yml` の `baseurl: "/FE-Project_web"`、`url: "https://ywkawai.github.io"`
+  → 内部リンクは `relative_url` フィルタ、または `site.baseurl` を使う
+
+### ローカルでの確認
+
+```sh
+bundle install
+bundle exec jekyll serve   # http://localhost:4000/FE-Project_web/
+```
+
+`_site/`、`.jekyll-cache/` はビルド生成物（`.gitignore` 済み）。`_config.yml` を変更したときはサーバの再起動が必要。
+
+## ディレクトリ構成
+
+```
+.
+├── _config.yml          # サイト設定
+├── Gemfile / Gemfile.lock
+├── index.md             # トップページ（概要、Contributors、Acknowledgements、Google Analytics タグ）
+├── _data/               # 更新頻度の高いデータ（YAML）→ 各ページが Liquid で読み込む
+│   ├── navis.yml          # ヘッダのナビゲーション項目
+│   ├── currentversion.yml # 最新リリースのバージョンと更新日
+│   ├── oldversions.yml    # 旧バージョン一覧（Download ページ）
+│   ├── history.yml        # リリース履歴（Download ページの History）
+│   ├── publications.yml   # 文献リスト（general / papers）
+│   └── gallery.yml        # Gallery で埋め込む YouTube 動画 ID
+├── _layouts/
+│   ├── default.html       # head + header + 本文 + footer + MathJax
+│   └── page.html          # default にページタイトルを付けたもの（ほぼ全サブページが使用）
+├── _includes/
+│   ├── head.html / header.html / footer.html
+│   ├── license.html       # ライセンス本文（License ページで include）
+│   └── mathjax-v3.html
+├── css/main.scss          # スタイルの入口。デザイントークン（CSS 変数、ライト/ダーク）を定義
+├── _sass/                 # _base（要素の基本）、_layout（ヘッダ・フッタ）、_layout-scale（本文の見出し・動画）、_syntax-highlighting
+├── assets/images/         # 画像
+├── license/index.md       # License
+├── download/index.md      # Download（ソース tar.gz リンク、旧版、履歴）
+├── documents/
+│   ├── index.md           # Documents（Doxygen リファレンス、説明書・ユーザーガイド PDF へのリンク）
+│   └── install.md         # インストール手順
+├── scale-dg/index.md      # SCALE-DG の概要（特徴、力学コア、物理過程）
+├── gallery/
+│   ├── index.md           # 実験結果ページへのリンク集（多くは未作成）
+│   ├── simple/            # 簡単な例（1D/2D 線形移流、1D 移流拡散）: .f90 / .conf / Makefile / visualize.py 同梱
+│   └── regional/          # SCALE-DG 領域実験（暖気泡、山岳波、PBL 乱流、傾圧波）
+├── publications/index.md  # 文献一覧（_data/publications.yml から生成）
+└── links/index.md         # 関連リンク
+```
+
+## デザインの仕組み
+
+- 色・フォント・角丸などは `css/main.scss` の `:root` に CSS 変数（`--c-*`, `--font-*` など）として定義。
+  ダークモードは `@media (prefers-color-scheme: dark)` で同じ変数を上書きして OS の設定に追従する。
+- 色を追加・変更するときは、各 SCSS に直接色を書かず、この変数を使う。
+- ヘッダは上部に固定（sticky）。幅 800px 以下では CSS のみのハンバーガーメニュー（チェックボックス方式、JS なし）。
+- 現在のページのナビ項目には `is-active` クラスが付く（`page.url` の先頭一致で判定）。
+- ダークモードでは本文中の画像に白背景を敷く（図が白地前提のため）。
+
+## ナビゲーションの仕組み
+
+`_includes/header.html` が `_data/navis.yml` をループしてリンクを生成する。
+
+- `top: true` → `site.baseurl`
+- `path` 指定あり → `/<path>/`
+- それ以外 → `/<name を小文字化>/`（例: `Documents` → `/documents/`）
+
+新しいページを追加するときは、ディレクトリ `<name>/index.md`（`layout: page`）を作り、`navis.yml` に項目を追加する。
+
+## よくある更新作業
+
+| 作業 | 編集するファイル |
+|---|---|
+| 新バージョンのリリース | `_data/currentversion.yml`（version, update）、前バージョンを `_data/oldversions.yml` の先頭へ追加、`_data/history.yml` の先頭に変更点を追加、`documents/index.md` の `versions` |
+| 論文の追加 | `_data/publications.yml`（`general` または `papers`、年の新しい順。`lang: ja` のものは英語リストから除外） |
+| 謝辞・貢献者の更新 | `index.md` |
+| Gallery の動画差し替え | `_data/gallery.yml`（YouTube 動画 ID） |
+| フッターの著作権年 | `_includes/footer.html` |
+
+### データ形式の補足
+
+- `history.yml` の各エントリ: `ver`, `prev`, `type`, および `item_felib` / `item_sample` / `item_model` / `item_others`（それぞれ箇条書き）
+- Download のリンク先は `https://github.com/ywkawai/FE-Project/archive/refs/tags/` 配下（最新版は `v<ver>.tar.gz`、旧版は `<name>.tar.gz`）
+- Documents のリンク先は `https://www.gfd-dennou.org/member/ykawai/work/SCALE-DG/doc/` 配下
+
+## 現状メモ（2026-12 時点）
+
+- 最新版: 1.2.0（2026/09/30）
+- Gallery と regional の各ページは "under construction" で、未作成の項目が多い（`rising_warm_bubble` に "Please see XX." などのプレースホルダあり）
+- 未追跡ファイル: `.ruby-version`、`FE-Project_web.code-workspace`（`.DS_Store` は `.gitignore` で除外済み）
+- ローカルの feature ブランチ: `feature/install_doc`, `feature/sample`, `feature/update_contributors`, `feature/update_desc`（リモートには `feature/gallery` もあり）
