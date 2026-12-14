@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0b63c5"/>
-  <!-- DG-like basis functions: three smooth arcs on element boundaries -->
-  <path d="M10 40 Q 18 12 26 40 M26 40 Q 32 24 38 40 M38 40 Q 46 12 54 40" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
-  <circle cx="10" cy="40" r="4" fill="#ffffff"/>
-  <circle cx="26" cy="40" r="4" fill="#ffffff"/>
-  <circle cx="38" cy="40" r="4" fill="#ffffff"/>
-  <circle cx="54" cy="40" r="4" fill="#ffffff"/>
-</svg>

@@ -16,7 +16,7 @@ FE-Project（不連続ガラーキン法 (DGM) のライブラリ FElib と、�
 - GitHub Pages は front matter のない `.md` も HTML 化して公開するため、公開したくないファイルは `_config.yml` の `exclude` に追加する
   （`NOTES.md` は除外済み。`exclude` は既定リストを置き換えるので既定分も列挙している）
 - Markdown エンジン: kramdown（数式は MathJax v3）
-- favicon: `assets/images/favicon.svg`（iOS 用に `apple-touch-icon.png`）
+- favicon: SCALE-DG ロゴの記号部分から作成（`assets/images/favicon-32.png`、`favicon-192.png`、iOS 用 `apple-touch-icon.png`）
 - Ruby: 3.1.3（`.ruby-version`）
 - `_config.yml` の `baseurl: "/FE-Project_web"`、`url: "https://ywkawai.github.io"`
   → 内部リンクは `relative_url` フィルタ、または `site.baseurl` を使う
