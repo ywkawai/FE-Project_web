@@ -14,6 +14,7 @@ general:
       journal = {Geoscientific Model Development},
       year    = {2025},
       volume  = {18},
+      number  = {3},
       pages   = {725--762},
       doi     = {10.5194/gmd-18-725-2025}
     }
@@ -28,16 +29,17 @@ general:
   bibtex: |
     @article{Kawai2023MWR,
       author  = {Kawai, Yuta and Tomita, Hirofumi},
-      title   = {Numerical accuracy necessary for large-eddy simulation of planetary boundary layer turbulence using discontinuous {Galerkin} method},
+      title   = {Numerical accuracy necessary for large-eddy simulation of planetary boundary layer turbulence using the discontinuous {Galerkin} method},
       journal = {Monthly Weather Review},
       year    = {2023},
       volume  = {151},
+      number  = {6},
       pages   = {1479--1508},
       doi     = {10.1175/MWR-D-22-0245.1}
     }
 
 papers:
-- authors: Y. Kawai, X. Ren, S. Nishizawa, T. Katagiri, H. Tomita, S.
+- authors: Y. Kawai, X. Ren, S. Nishizawa, T. Katagiri, H. Tomita
   year: 2026
   title: Comparison of computational advantages of high-order discontinuous Galerkin and conventional finite-volume dynamical cores in atmospheric turbulent simulations
   journal: J. Meteorol. Soc. Jpn.
@@ -45,12 +47,12 @@ papers:
   pages: 
   doi: 10.1007/s44394-026-00023-6
 
-- authors: X. Ren, Y. Kawai, T. Hoshino, H. Tomita, S., T. Katagiri,  D. Mukunoki, S. Nishizawa
+- authors: X. Ren, Y. Kawai, T. Hoshino, H. Tomita, T. Katagiri, D. Mukunoki, S. Nishizawa
   year: 2026
-  title: Performance Evaluation of Loop Body Splitting for Fast Modal Filtering in SCALE-DG on A64FX
+  title: Learning-Augmented Performance Model for Tensor Product Factorization in High-Order FEM
   journal: IEEE Access
-  volume: 
-  pages: 
+  volume: 14
+  pages: 43679-43693
   doi: 10.1109/ACCESS.2026.3675604
 
 - authors: X. Ren, Y. Kawai, H. Tomita, S. Nishizawa, T. Katagiri, T. Hoshino, D. Mukunoki, M. Kawai, T. Nagai
