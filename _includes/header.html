@@ -2,16 +2,33 @@
 
   <div class="wrapper">
 
-    <nav class="site-nav">
+    <a class="site-title" href="{{ '/' | relative_url }}">FE-Project</a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <input type="checkbox" id="nav-toggle" class="nav-toggle visually-hidden" aria-label="Toggle menu">
+      <label for="nav-toggle" class="menu-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </label>
+
       <div class="trigger">
         {% for my_page in site.data.navis %}
-	  {% if my_page.top %}
-        <a class="page-link" href="{{ site.baseurl | append: prep }}">{{ my_page.name }}</a>
-	  {% elsif my_page.path %}
-        <a class="page-link" href="{{ my_page.path | downcase | prepend: prep | relative_url }}/">{{ my_page.name }}</a>
-	  {% else %}
-        <a class="page-link" href="{{ my_page.name | downcase | prepend: prep | relative_url }}/">{{ my_page.name }}</a>
-	  {% endif %}
+          {% if my_page.top %}
+            {% assign link = "/" %}
+          {% elsif my_page.path %}
+            {% assign link = my_page.path | downcase | prepend: "/" | append: "/" %}
+          {% else %}
+            {% assign link = my_page.name | downcase | prepend: "/" | append: "/" %}
+          {% endif %}
+
+          {% if link == "/" %}
+            {% if page.url == "/" or page.url == "/index.html" %}{% assign active = true %}{% else %}{% assign active = false %}{% endif %}
+          {% else %}
+            {% assign url_head = page.url | slice: 0, link.size %}
+            {% if url_head == link %}{% assign active = true %}{% else %}{% assign active = false %}{% endif %}
+          {% endif %}
+        <a class="page-link{% if active %} is-active{% endif %}" href="{{ link | relative_url }}"{% if active %} aria-current="page"{% endif %}>{{ my_page.name }}</a>
         {% endfor %}
       </div>
     </nav>

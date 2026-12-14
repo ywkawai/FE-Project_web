@@ -1,14 +1,89 @@
-.post-content {
-    margin-bottom: $spacing-unit;
-
+/**
+ * Content headings
+ *  - `page` layout: h2 = section, h3 = subsection
+ *  - top page (`default` layout): h1 is used for sections
+ */
+.page-content {
+    h1:not(.post-title),
     h2 {
-	background: url($baseurl + '/assets/images/bt01.png') no-repeat 0px 31px;
-	padding: 20px 0 5px 30px;
-	border-bottom: groove 3px #c5c5c5;
-	margin: 0 0 20px 0;
+        font-size: 1.625rem;
+        margin-top: $spacing-unit * 1.5;
+        margin-bottom: $spacing-unit * 0.5;
+        padding-left: 14px;
+        border-left: 4px solid var(--c-brand);
+
+        @include media-query($on-laptop) {
+            font-size: 1.375rem;
+        }
     }
 
     h3 {
-	background-color: #F5F5F5;
+        font-size: 1.25rem;
+        margin-top: $spacing-unit;
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--c-border);
+
+        @include media-query($on-laptop) {
+            font-size: 1.125rem;
+        }
+    }
+
+    h4 {
+        font-size: 1.0625rem;
+        margin-top: $spacing-unit * 0.75;
+    }
+
+    // No extra space above the very first heading of a page
+    .wrapper > h1:first-of-type,
+    .post-content > h2:first-child {
+        margin-top: 0;
+    }
+
+    // Figures are drawn on white; this keeps them readable in dark mode
+    img {
+        background-color: var(--c-img-bg);
+        border-radius: 4px;
+    }
+}
+
+.post-content {
+    margin-bottom: $spacing-unit;
+}
+
+/**
+ * Embedded movies (16:9)
+ */
+.youtube {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background-color: #000;
+
+    iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+}
+
+/**
+ * Two-column block (text + movie) used in gallery pages
+ */
+@media screen and (min-width: $on-palm) {
+    .container {
+        display: flex;
+        gap: 24px;
+        margin-bottom: 1.5rem;
+        justify-content: space-between;
+        align-items: flex-start;
+    }
+
+    .item {
+        flex: 1 1 0;
+        min-width: 0;
     }
 }

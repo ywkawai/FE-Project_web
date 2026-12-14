@@ -3,83 +3,73 @@
 ---
 @charset "utf-8";
 
+// ---------------------------------------------------------------------------
+// Sass variables (layout constants that do not change with the color scheme)
+// ---------------------------------------------------------------------------
+$content-width: 1000px;
+$spacing-unit:  30px;
 
+$on-palm:   600px;
+$on-laptop: 800px;
 
-// Our variables
-$base-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-$base-font-size:   16px;
-$base-font-weight: 400;
-$small-font-size:  $base-font-size * 0.875;
-$base-line-height: 1.5;
-
-$spacing-unit:     30px;
-
-$text-color:       #111;
-$background-color: #fdfdfd;
-$brand-color:      #2a7ae2;
-
-$grey-color:       #828282;
-$grey-color-light: lighten($grey-color, 40%);
-$grey-color-dark:  darken($grey-color, 25%);
-
-// Width of the content area
-$content-width:    1000px;
-
-$on-palm:          600px;
-$on-laptop:        800px;
-
-
-$baseurl: "{{ site.baseurl }}";
-
-
-// Use media queries like this:
-// @include media-query($on-palm) {
-//     .wrapper {
-//         padding-right: $spacing-unit / 2;
-//         padding-left: $spacing-unit / 2;
-//     }
-// }
 @mixin media-query($device) {
     @media screen and (max-width: $device) {
         @content;
     }
 }
 
+// ---------------------------------------------------------------------------
+// Design tokens (CSS custom properties)
+// Colors switch automatically with the OS light / dark setting.
+// ---------------------------------------------------------------------------
+:root {
+    color-scheme: light dark;
 
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, "Helvetica Neue",
+                 Arial, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+    --fs-base:  1rem;      // 16px
+    --fs-small: 0.875rem;
+    --lh-base:  1.7;
+
+    --radius:    8px;
+    --header-h:  60px;
+
+    --c-bg:          #ffffff;
+    --c-surface:     #f6f8fa;
+    --c-surface-2:   #eef2f6;
+    --c-text:        #1f2328;
+    --c-text-muted:  #59636e;
+    --c-border:      #d8dee4;
+    --c-brand:       #0b63c5;
+    --c-brand-hover: #084c99;
+    --c-brand-soft:  #e7f0fb;
+    --c-header-bg:   rgba(255, 255, 255, 0.85);
+    --c-img-bg:      transparent;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --c-bg:          #0f1419;
+        --c-surface:     #171d24;
+        --c-surface-2:   #1f2731;
+        --c-text:        #e3e8ee;
+        --c-text-muted:  #9aa5b1;
+        --c-border:      #2f3843;
+        --c-brand:       #5aa2f5;
+        --c-brand-hover: #8cc0ff;
+        --c-brand-soft:  #16273b;
+        --c-header-bg:   rgba(15, 20, 25, 0.85);
+        // Figures are drawn on white; keep them readable in dark mode
+        --c-img-bg:      #ffffff;
+    }
+}
 
 // Import partials from `sass_dir` (defaults to `_sass`)
 @import
-        "base",
-        "layout",
-	"layout-scale",
-        "syntax-highlighting"
+    "base",
+    "layout",
+    "layout-scale",
+    "syntax-highlighting"
 ;
-
-// --- For movies
-
-.youtube {
-    position: relative;
-    height: 0;
-    margin-bottom: 20px;
-    padding-bottom: 56.25%;
-    overflow: hidden;
-}
-.youtube iframe {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 100%;
-    height: 100%;
-}
-@media screen and (min-width: 600px) {
-    .container{
-        display: flex;
-        margin-bottom: 1.5rem;
-        justify-content: space-between;
-        align-items: flex-start;
-    }
-    .item{
-        flex-basis: 49.5%;
-    }
-}
-  
