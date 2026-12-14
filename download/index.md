@@ -23,12 +23,8 @@ Version : {{ ver }}
 
 ### Old versions
 
-{% for ver in site.data.oldversions %}
-{% if ver.oldname %}
-* [{{ ver.name }}.tar.gz]({{ dlsite }}/{{ ver.name }}.tar.gz) ({{ ver.oldname }}), {{ ver.date }} <br/>
-{% else %}
-* [{{ ver.name }}.tar.gz]({{ dlsite }}/{{ ver.name }}.tar.gz), {{ ver.date }} <br/>
-{% endif %}
+{% for ver in site.data.oldversions -%}
+* [{{ ver.name }}.tar.gz]({{ dlsite }}/{{ ver.name }}.tar.gz){% if ver.oldname %} ({{ ver.oldname }}){% endif %}, {{ ver.date }}
 {% endfor %}
 
 
