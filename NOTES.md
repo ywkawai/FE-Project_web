@@ -36,17 +36,21 @@ bundle exec jekyll serve   # http://localhost:4000/FE-Project_web/
 │   ├── oldversions.yml    # 旧バージョン一覧（Download ページ）
 │   ├── history.yml        # リリース履歴（Download ページの History）
 │   ├── publications.yml   # 文献リスト（general / papers）
-│   └── gallery.yml        # Gallery で埋め込む YouTube 動画 ID
+│   └── gallery.yml        # YouTube 動画 ID、トップの highlights、Gallery 一覧の catalog
 ├── _layouts/
 │   ├── default.html       # head + header + 本文 + footer + MathJax
 │   └── page.html          # default にページタイトルを付けたもの（ほぼ全サブページが使用）
 ├── _includes/
 │   ├── head.html / header.html / footer.html
-│   ├── home-intro.html    # トップページ上部（ヒーロー、3 枚のカード、最新リリース）
+│   ├── home-intro.html    # トップページ上部（ヒーロー、Key features、Simulation highlights、最新リリース）
+│   ├── home-cite.html     # トップページの How to cite
+│   ├── sim-card.html      # サムネイル付きシミュレーションカード（トップページ、Gallery）
+│   ├── pub-card.html      # 論文カード（Publications）
+│   ├── bibtex.html / bibtex-script.html  # BibTeX 表示とコピーボタン（script はページに 1 回）
 │   ├── license.html       # ライセンス本文（License ページで include）
 │   └── mathjax-v3.html
 ├── css/main.scss          # スタイルの入口。デザイントークン（CSS 変数、ライト/ダーク）を定義
-├── _sass/                 # _base（要素の基本）、_layout（ヘッダ・フッタ）、_layout-scale（本文の見出し・動画）、_home（トップページ）、_syntax-highlighting
+├── _sass/                 # _base（要素の基本）、_layout（ヘッダ・フッタ）、_layout-scale（本文の見出し・動画）、_cards（共通カード）、_home（トップページ）、_syntax-highlighting
 ├── assets/images/         # 画像
 ├── license/index.md       # License
 ├── download/index.md      # Download（ソース tar.gz リンク、旧版、履歴）
@@ -55,10 +59,10 @@ bundle exec jekyll serve   # http://localhost:4000/FE-Project_web/
 │   └── install.md         # インストール手順
 ├── scale-dg/index.md      # SCALE-DG の概要（特徴、力学コア、物理過程）
 ├── gallery/
-│   ├── index.md           # 実験結果ページへのリンク集（多くは未作成）
+│   ├── index.md           # 実験一覧（_data/gallery.yml の catalog から生成。未作成の実験は Coming soon 表示）
 │   ├── simple/            # 簡単な例（1D/2D 線形移流、1D 移流拡散）: .f90 / .conf / Makefile / visualize.py 同梱
 │   └── regional/          # SCALE-DG 領域実験（暖気泡、山岳波、PBL 乱流、傾圧波）
-├── publications/index.md  # 文献一覧（_data/publications.yml から生成）
+├── publications/index.md  # 文献一覧（_data/publications.yml からカード形式で生成、年ごとにグループ化）
 └── links/index.md         # 関連リンク
 ```
 
@@ -102,6 +106,7 @@ bundle exec jekyll serve   # http://localhost:4000/FE-Project_web/
 | 論文の追加 | `_data/publications.yml`（`general` または `papers`、年の新しい順。`lang: ja` のものは英語リストから除外） |
 | 謝辞・貢献者の更新 | `index.md` |
 | Gallery の動画差し替え | `_data/gallery.yml`（YouTube 動画 ID） |
+| Gallery に実験ページを追加 | ページを作成し、`_data/gallery.yml` の `catalog:` で該当セクションの `planned` から `items` へ移す（title, caption, page, movie。サムネイルが hq720 で取れない動画は `thumb: hqdefault`） |
 | フッターの著作権年 | `_includes/footer.html` |
 
 ### データ形式の補足

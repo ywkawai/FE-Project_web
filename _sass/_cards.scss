@@ -1,0 +1,223 @@
+/**
+ * Cards shared by several pages
+ *  - .sim-grid / .sim-card : simulation cards with a movie thumbnail (top page, Gallery)
+ *  - .planned-list         : experiments not yet published (Gallery)
+ *  - .pub-list / .pub-card : publication cards (Publications)
+ */
+
+/* Simulation cards */
+.sim-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 0 0 16px;
+    list-style: none;
+
+    @include media-query($on-laptop) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    li {
+        margin: 0;
+    }
+}
+
+.sim-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: var(--c-text);
+
+    &:visited,
+    &:hover {
+        color: var(--c-text);
+        text-decoration: none;
+    }
+
+    strong {
+        margin-top: 10px;
+        font-size: 1rem;
+    }
+
+    > span:last-child {
+        font-size: 0.875rem;
+        line-height: 1.5;
+        color: var(--c-text-muted);
+    }
+
+    &:hover strong {
+        color: var(--c-brand);
+    }
+}
+
+// Square crop, zoomed a little to hide the side bars of portrait movies
+.sim-thumb {
+    display: block;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border: 1px solid var(--c-border);
+    border-radius: 12px;
+    background-color: var(--c-surface-2);
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scale(1.18);
+        transition: transform 0.2s;
+        border-radius: 0;
+    }
+
+    .sim-card:hover & img {
+        transform: scale(1.26);
+    }
+}
+
+/* Planned experiments */
+.planned {
+    margin-bottom: 16px;
+    font-size: var(--fs-small);
+    color: var(--c-text-muted);
+
+    > span {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+    }
+}
+
+.planned-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    list-style: none;
+
+    li {
+        margin: 0;
+        padding: 3px 12px;
+        border: 1px dashed var(--c-border);
+        border-radius: 999px;
+        background-color: var(--c-surface);
+    }
+}
+
+/* Publication cards */
+.pub-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0 0 16px;
+    list-style: none;
+
+    > li {
+        margin: 0;
+    }
+}
+
+.pub-card {
+    padding: 16px 20px;
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius);
+    background-color: var(--c-bg);
+
+    p {
+        margin-bottom: 4px;
+    }
+
+    .pub-title {
+        font-weight: 600;
+        line-height: 1.5;
+    }
+
+    .pub-authors {
+        font-size: 0.9375rem;
+    }
+
+    .pub-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 12px;
+        margin-bottom: 0;
+        font-size: var(--fs-small);
+        color: var(--c-text-muted);
+    }
+
+    .pub-doi {
+        padding: 1px 10px;
+        border: 1px solid var(--c-border);
+        border-radius: 999px;
+        font-family: var(--font-mono);
+        font-size: 0.8125rem;
+
+        &:hover {
+            border-color: var(--c-brand);
+            text-decoration: none;
+        }
+    }
+
+    .cite-bibtex {
+        margin-top: 10px;
+        margin-bottom: 0;
+    }
+}
+
+.pub-year {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+
+    small {
+        font-size: var(--fs-small);
+        font-weight: 400;
+        color: var(--c-text-muted);
+    }
+}
+
+/* BibTeX block with a copy button (_includes/bibtex.html) */
+.cite-bibtex {
+    position: relative;
+    padding: 0 12px;
+
+    > summary {
+        padding: 6px 0;
+        font-size: 0.875rem;
+    }
+
+    pre {
+        margin-bottom: 0;
+        font-size: 0.8125rem;
+        white-space: pre;
+    }
+
+    .copy-btn {
+        position: absolute;
+        top: 4px;
+        right: 8px;
+        display: none;
+        padding: 4px 12px;
+        border: 1px solid var(--c-border);
+        border-radius: 6px;
+        background-color: var(--c-bg);
+        color: var(--c-text);
+        font: inherit;
+        font-size: 0.8125rem;
+        cursor: pointer;
+
+        &:hover {
+            border-color: var(--c-brand);
+            color: var(--c-brand);
+        }
+    }
+
+    &[open] .copy-btn {
+        display: block;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sim-thumb img {
+        transition: none;
+    }
+}

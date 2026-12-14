@@ -1,0 +1,14 @@
+{% comment %}
+  Simulation card with a YouTube thumbnail.
+  Usage: {% include sim-card.html item=h %}
+  item fields: title, caption, page, movie (a key of _data/gallery.yml), thumb (optional, default hq720)
+{% endcomment %}
+{% assign movie_id = site.data.gallery[include.item.movie] %}
+{% assign thumb = include.item.thumb | default: "hq720" %}
+<a class="sim-card" href="{{ include.item.page | relative_url }}">
+  <span class="sim-thumb">
+    <img src="https://i.ytimg.com/vi/{{ movie_id }}/{{ thumb }}.jpg" alt="" loading="lazy">
+  </span>
+  <strong>{{ include.item.title }}</strong>
+  <span>{{ include.item.caption }}</span>
+</a>

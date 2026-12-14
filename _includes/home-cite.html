@@ -8,26 +8,10 @@
     {% for paper in site.data.publications.general %}
     <li class="cite-item">
       <p>{{ paper.authors }}, {{ paper.year }}: {{ paper.title }}. <em>{{ paper.journal }}</em>, {{ paper.volume }}, {{ paper.pages }}, <a href="https://doi.org/{{ paper.doi }}">doi:{{ paper.doi }}</a></p>
-      {% if paper.bibtex %}
-      <details class="cite-bibtex">
-        <summary>BibTeX</summary>
-        <button type="button" class="copy-btn">Copy</button>
-        <pre><code>{{ paper.bibtex | strip | escape }}</code></pre>
-      </details>
-      {% endif %}
+      {% include bibtex.html paper=paper %}
     </li>
     {% endfor %}
   </ol>
 </section>
 
-<script>
-  document.querySelectorAll('.cite-bibtex .copy-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var text = btn.parentNode.querySelector('pre').innerText;
-      navigator.clipboard.writeText(text).then(function () {
-        btn.textContent = 'Copied!';
-        setTimeout(function () { btn.textContent = 'Copy'; }, 1500);
-      });
-    });
-  });
-</script>
+{% include bibtex-script.html %}

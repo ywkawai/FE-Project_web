@@ -51,18 +51,9 @@
 
 <section class="home-section">
   <h2>Simulation highlights</h2>
-  <ul class="highlight-grid">
+  <ul class="sim-grid">
     {% for h in site.data.gallery.highlights %}
-    {% assign movie_id = site.data.gallery[h.movie] %}
-    <li>
-      <a class="highlight-card" href="{{ h.page | relative_url }}">
-        <span class="highlight-thumb">
-          <img src="https://i.ytimg.com/vi/{{ movie_id }}/hq720.jpg" alt="{{ h.title }}" loading="lazy" width="1280" height="720">
-        </span>
-        <strong>{{ h.title }}</strong>
-        <span>{{ h.caption }}</span>
-      </a>
-    </li>
+    <li>{% include sim-card.html item=h %}</li>
     {% endfor %}
   </ul>
   <a class="section-more" href="{{ '/gallery/' | relative_url }}">See the gallery &rarr;</a>

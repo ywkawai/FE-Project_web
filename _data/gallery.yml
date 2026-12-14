@@ -24,3 +24,71 @@ highlights:
     caption: Robert smooth bubble test
     page: /gallery/regional/rising_warm_bubble/
     movie: rising_warm_bubble_movie_id
+
+# Gallery page catalog (gallery/index.md)
+#   items:   experiments with a page (shown as cards; movie: a key of this file,
+#            thumb: YouTube thumbnail name, default hq720)
+#   planned: experiments not yet published (shown as "coming soon")
+catalog:
+  - section: Simple examples and source codes
+    items:
+      - title: Linear advection (1D)
+        caption: Fortran source, configuration, and visualization script
+        page: /gallery/simple/linear_advection_1d/
+        movie: 1d_linear_advection_movie_id
+        thumb: hqdefault
+      - title: Linear advection (2D plane)
+        caption: Fortran source, configuration, and visualization script
+        page: /gallery/simple/linear_advection_2d/
+        movie: 2d_linear_advection_movie_id
+      - title: Linear advection-diffusion (1D)
+        caption: Fortran source, configuration, and visualization script
+        page: /gallery/simple/linear_adv_diffusion_1d/
+        movie: 1d_linear_advdiff_movie_id
+    planned:
+      - Linear advection (3D plane, 2D global, 3D global)
+      - Euler equation
+
+  - section: Simulations with regional domains using SCALE-DG
+    items:
+      - title: Rising warm bubble
+        caption: Robert smooth bubble test
+        page: /gallery/regional/rising_warm_bubble/
+        movie: rising_warm_bubble_movie_id
+      - title: Mountain wave
+        caption: Linear hydrostatic mountain wave
+        page: /gallery/regional/mountain_wave/
+        movie: mountain_wave_linear_hydrostatic_movie_id
+      - title: PBL turbulence
+        caption: Large-eddy simulation of planetary boundary layer turbulence
+        page: /gallery/regional/planetary_boundary_layer_tb/
+        movie: pbl_turbulence_movie_id
+      - title: Baroclinic wave
+        caption: Idealized baroclinic instability
+        page: /gallery/regional/baroclinic_instability/
+        movie: barocwavetest_movie_id
+    planned:
+      - Tracer advection
+      - Sound wave
+      - Inertia gravity wave
+      - Density current
+      - Kelvin Helmholtz wave
+
+  - section: Simulations with global domains using SCALE-DG
+    planned:
+      - Tracer advection
+      - Sound wave
+      - Inertia gravity wave
+      - Mountain wave
+      - Equatorial wave
+      - Baroclinic wave
+      - Held Suarez test
+
+  - section: Simulations using global shallow water DG model
+    planned:
+      - "Williamson (1992) case 1: advection of cosine bell"
+      - "Williamson (1992) case 2: steady state of nonlinear zonal geostrophic flow"
+      - "Williamson (1992) case 5: zonal flow over an isolated mountain"
+      - "Williamson (1992) case 6: Rossby-Haurwitz wave"
+      - Barotropic instability
+      - Cross polar flow

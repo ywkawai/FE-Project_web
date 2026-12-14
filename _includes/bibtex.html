@@ -1,0 +1,8 @@
+{% comment %} BibTeX block with a copy button. Usage: {% include bibtex.html paper=paper %} (needs bibtex-script.html once per page) {% endcomment %}
+{% if include.paper.bibtex %}
+<details class="cite-bibtex">
+  <summary>BibTeX</summary>
+  <button type="button" class="copy-btn">Copy</button>
+  <pre><code>{{ include.paper.bibtex | strip | escape }}</code></pre>
+</details>
+{% endif %}
