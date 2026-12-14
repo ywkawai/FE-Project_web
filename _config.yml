@@ -20,37 +20,39 @@
 
 # Site settings
 title: FE-Project
+tagline: Discontinuous Galerkin library & atmospheric model
+description: >-
+  FE-Project provides a library and sample programs for the discontinuous Galerkin
+  methods (DGM), and SCALE-DG, an atmospheric model with a regional/global
+  dynamical core based on DGM.
 email: yuta.kawai_at_riken.jp
 baseurl: "/FE-Project_web" # the subpath of your site, e.g. /blog
 url: "https://ywkawai.github.io" # the base hostname & protocol for your site
+repository: ywkawai/FE-Project_web # used by the github-pages gem in local builds
 
 # Build settings
+# The site is built by GitHub Pages (github-pages gem); see Gemfile.
 markdown: kramdown
-
-
-# Build settings
-theme: minima
 plugins:
   - jekyll-feed
- 
+  - jekyll-seo-tag
 
+# Default image for link previews (Open Graph / Twitter card)
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/images/FE-project_top.png
 
-# Exclude from processing.
-# The following items will not be processed, by default.
-# Any item listed under the `exclude:` key here will be automatically added to
-# the internal "default list".
-#
-# Excluded items can be processed by explicitly listing the directories or
-# their entries' file path in the `include:` list.
-#
-# exclude:
-#   - .sass-cache/
-#   - .jekyll-cache/
-#   - gemfiles/
-#   - Gemfile
-#   - Gemfile.lock
-#   - node_modules/
-#   - vendor/bundle/
-#   - vendor/cache/
-#   - vendor/gems/
-#   - vendor/ruby/
+# Files that must not be published.
+# Note: this list replaces Jekyll's default exclude list, so the defaults are repeated here.
+exclude:
+  - NOTES.md
+  - "*.code-workspace"
+  - .sass-cache/
+  - .jekyll-cache/
+  - gemfiles/
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/

@@ -1,6 +1,6 @@
 ---
 layout: default
-title: FE-Project top page
+title: FE-Project
 lang: en
 lead: "This project provides a library and sample programs for the discontinuous Galerkin methods (DGM). Furthermore, we provide an atmospheric model with a regional/global dynamical core based on DGM, SCALE-DG."
 ---

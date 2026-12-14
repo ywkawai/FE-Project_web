@@ -8,8 +8,15 @@ FE-Project（不連続ガラーキン法 (DGM) のライブラリ FElib と、�
 
 ## 技術スタック
 
-- 静的サイトジェネレータ **Jekyll**（`~> 4.1.1`）、テーマ `minima`（`~> 2.5`）、プラグイン `jekyll-feed`
+- 公開: GitHub Pages の標準ビルド（master ブランチを "pages build and deployment" が自動ビルド）。
+  GitHub 側は `Gemfile` を使わず `github-pages` gem の固定環境（Jekyll 3.10 系）でビルドするため、
+  ローカルの `Gemfile` も `github-pages` にして本番と同じ環境で確認できるようにしている。
+- プラグイン: `jekyll-feed`、`jekyll-seo-tag`（`<title>`、description、OGP / Twitter card を `{% seo %}` で出力。
+  共有時の画像は `_config.yml` の `defaults` で `FE-project_top.png`）。テーマは不使用（レイアウトはすべて自前）
+- GitHub Pages は front matter のない `.md` も HTML 化して公開するため、公開したくないファイルは `_config.yml` の `exclude` に追加する
+  （`NOTES.md` は除外済み。`exclude` は既定リストを置き換えるので既定分も列挙している）
 - Markdown エンジン: kramdown（数式は MathJax v3）
+- favicon: `assets/images/favicon.svg`（iOS 用に `apple-touch-icon.png`）
 - Ruby: 3.1.3（`.ruby-version`）
 - `_config.yml` の `baseurl: "/FE-Project_web"`、`url: "https://ywkawai.github.io"`
   → 内部リンクは `relative_url` フィルタ、または `site.baseurl` を使う
