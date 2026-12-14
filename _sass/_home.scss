@@ -1,0 +1,327 @@
+/**
+ * Top page (_includes/home-intro.html)
+ */
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+
+    &:hover {
+        text-decoration: none;
+    }
+}
+
+.btn-primary {
+    &,
+    &:visited {
+        color: #fff;
+        background-color: var(--c-brand);
+    }
+
+    &:hover {
+        color: #fff;
+        background-color: var(--c-brand-hover);
+    }
+}
+
+// In dark mode the brand color is light, so use dark text on the button
+@media (prefers-color-scheme: dark) {
+    .btn-primary {
+        &,
+        &:visited,
+        &:hover {
+            color: var(--c-bg);
+        }
+    }
+}
+
+.btn-secondary {
+    &,
+    &:visited {
+        color: var(--c-text);
+        background-color: var(--c-bg);
+        border-color: var(--c-border);
+    }
+
+    &:hover {
+        color: var(--c-brand);
+        border-color: var(--c-brand);
+    }
+}
+
+/* Hero */
+.hero {
+    margin-bottom: $spacing-unit * 1.5;
+    padding: $spacing-unit * 2 $spacing-unit * 1.5;
+    border: 1px solid var(--c-border);
+    border-radius: 16px;
+    background:
+        radial-gradient(circle at 100% 0%, var(--c-brand-soft) 0%, transparent 55%),
+        linear-gradient(180deg, var(--c-surface) 0%, var(--c-bg) 100%);
+
+    @include media-query($on-palm) {
+        padding: $spacing-unit $spacing-unit * 0.75;
+    }
+}
+
+.hero-eyebrow {
+    margin-bottom: 8px;
+    font-size: var(--fs-small);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--c-brand);
+}
+
+.hero-title {
+    margin-bottom: 16px;
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+
+    @include media-query($on-palm) {
+        font-size: 2.25rem;
+    }
+}
+
+.hero-lead {
+    max-width: 44em;
+    margin-bottom: 28px;
+    font-size: 1.125rem;
+    color: var(--c-text-muted);
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Top-page sections */
+.home-section {
+    margin-bottom: $spacing-unit * 1.5;
+}
+
+.section-more {
+    display: inline-block;
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+/* Key features */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 0 0 16px;
+    list-style: none;
+
+    @include media-query($on-laptop) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include media-query($on-palm) {
+        grid-template-columns: 1fr;
+    }
+
+    li {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        margin: 0;
+        padding: 14px 16px;
+        border: 1px solid var(--c-border);
+        border-radius: var(--radius);
+        background-color: var(--c-surface);
+    }
+
+    strong {
+        font-size: 1rem;
+    }
+
+    span {
+        font-size: 0.875rem;
+        line-height: 1.5;
+        color: var(--c-text-muted);
+    }
+}
+
+/* Simulation highlights */
+.highlight-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 0 0 16px;
+    list-style: none;
+
+    @include media-query($on-laptop) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    li {
+        margin: 0;
+    }
+}
+
+.highlight-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: var(--c-text);
+
+    &:visited,
+    &:hover {
+        color: var(--c-text);
+        text-decoration: none;
+    }
+
+    strong {
+        margin-top: 10px;
+        font-size: 1rem;
+    }
+
+    > span:last-child {
+        font-size: 0.875rem;
+        line-height: 1.5;
+        color: var(--c-text-muted);
+    }
+
+    &:hover strong {
+        color: var(--c-brand);
+    }
+}
+
+// Square crop, zoomed a little to hide the side bars of portrait movies
+.highlight-thumb {
+    display: block;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border: 1px solid var(--c-border);
+    border-radius: 12px;
+    background-color: #000;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scale(1.18);
+        transition: transform 0.2s;
+        border-radius: 0;
+    }
+
+    .highlight-card:hover & img {
+        transform: scale(1.26);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn,
+    .highlight-thumb img {
+        transition: none;
+    }
+}
+
+/* How to cite */
+.cite-list {
+    margin-left: 1.25em;
+
+    > li {
+        margin-bottom: 14px;
+    }
+
+    p {
+        margin-bottom: 6px;
+    }
+}
+
+.cite-bibtex {
+    position: relative;
+    padding: 0 12px;
+
+    > summary {
+        padding: 6px 0;
+        font-size: 0.875rem;
+    }
+
+    pre {
+        margin-bottom: 0;
+        font-size: 0.8125rem;
+        white-space: pre;
+    }
+
+    .copy-btn {
+        position: absolute;
+        top: 4px;
+        right: 8px;
+        display: none;
+        padding: 4px 12px;
+        border: 1px solid var(--c-border);
+        border-radius: 6px;
+        background-color: var(--c-bg);
+        color: var(--c-text);
+        font: inherit;
+        font-size: 0.8125rem;
+        cursor: pointer;
+
+        &:hover {
+            border-color: var(--c-brand);
+            color: var(--c-brand);
+        }
+    }
+
+    &[open] .copy-btn {
+        display: block;
+    }
+}
+
+/* Latest release */
+.release-box {
+    margin-bottom: $spacing-unit * 1.5;
+    padding: 20px 24px;
+    border: 1px solid var(--c-border);
+    border-left: 4px solid var(--c-brand);
+    border-radius: var(--radius);
+    background-color: var(--c-surface);
+}
+
+.release-box-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 12px;
+    margin-bottom: 10px;
+
+    strong {
+        font-size: 1.125rem;
+    }
+}
+
+.release-badge {
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--c-brand);
+    background-color: var(--c-brand-soft);
+}
+
+.release-date {
+    font-size: var(--fs-small);
+    color: var(--c-text-muted);
+}
+
+.release-items {
+    margin-bottom: 10px;
+    font-size: 0.9375rem;
+}
+

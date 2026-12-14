@@ -1,0 +1,85 @@
+{% comment %}
+  Top page intro: hero, key features, simulation highlights, and latest release.
+  - Hero lead text:        `lead:` in index.md front matter
+  - Version / release:     _data/currentversion.yml, _data/history.yml
+  - Simulation highlights: `highlights:` in _data/gallery.yml
+{% endcomment %}
+{% assign ver = site.data.currentversion.version %}
+{% assign latest = site.data.history.first %}
+
+<section class="hero">
+  <p class="hero-eyebrow">Discontinuous Galerkin library &amp; atmospheric model</p>
+  <h1 class="hero-title">FE-Project</h1>
+  <p class="hero-lead">{{ page.lead }}</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="{{ '/download/' | relative_url }}">Download v{{ ver }}</a>
+    <a class="btn btn-secondary" href="{{ '/documents/' | relative_url }}">Documents</a>
+    <a class="btn btn-secondary" href="https://github.com/ywkawai/FE-Project">GitHub</a>
+  </div>
+</section>
+
+<section class="home-section">
+  <h2>Key features</h2>
+  <ul class="feature-grid">
+    <li>
+      <strong>High-order accuracy</strong>
+      <span>Nodal DGM with an arbitrary polynomial order</span>
+    </li>
+    <li>
+      <strong>Regional &amp; global</strong>
+      <span>3D regional and cubed-sphere global domains with terrain</span>
+    </li>
+    <li>
+      <strong>Flexible time stepping</strong>
+      <span>Fully explicit (HEVE) and HEVI Runge&ndash;Kutta schemes</span>
+    </li>
+    <li>
+      <strong>Physics</strong>
+      <span>SCALE library physics and simplified schemes for idealized studies</span>
+    </li>
+    <li>
+      <strong>Parallel &amp; GPU</strong>
+      <span>MPI + OpenMP parallelization and OpenACC GPU support</span>
+    </li>
+    <li>
+      <strong>Benchmark test cases</strong>
+      <span>A variety of idealized regional and global test cases</span>
+    </li>
+  </ul>
+  <a class="section-more" href="{{ '/scale-dg/' | relative_url }}">More about SCALE-DG &rarr;</a>
+</section>
+
+<section class="home-section">
+  <h2>Simulation highlights</h2>
+  <ul class="highlight-grid">
+    {% for h in site.data.gallery.highlights %}
+    {% assign movie_id = site.data.gallery[h.movie] %}
+    <li>
+      <a class="highlight-card" href="{{ h.page | relative_url }}">
+        <span class="highlight-thumb">
+          <img src="https://i.ytimg.com/vi/{{ movie_id }}/hq720.jpg" alt="{{ h.title }}" loading="lazy" width="1280" height="720">
+        </span>
+        <strong>{{ h.title }}</strong>
+        <span>{{ h.caption }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  <a class="section-more" href="{{ '/gallery/' | relative_url }}">See the gallery &rarr;</a>
+</section>
+
+<section class="release-box" aria-label="Latest release">
+  <div class="release-box-head">
+    <span class="release-badge">Latest release</span>
+    <strong>v{{ ver }}</strong>
+    <span class="release-date">{{ site.data.currentversion.update }}</span>
+  </div>
+  {% if latest.ver == ver %}
+  <ul class="release-items">
+    {% assign shown = 0 %}
+    {% for item in latest.item_felib %}{% if shown < 3 %}<li>{{ item }}</li>{% assign shown = shown | plus: 1 %}{% endif %}{% endfor %}
+    {% for item in latest.item_model %}{% if shown < 4 %}<li>{{ item }}</li>{% assign shown = shown | plus: 1 %}{% endif %}{% endfor %}
+  </ul>
+  {% endif %}
+  <a class="section-more" href="{{ '/download/#history' | relative_url }}">Full release history &rarr;</a>
+</section>

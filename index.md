@@ -2,6 +2,7 @@
 layout: default
 title: FE-Project top page
 lang: en
+lead: "This project provides a library and sample programs for the discontinuous Galerkin methods (DGM). Furthermore, we provide an atmospheric model with a regional/global dynamical core based on DGM, SCALE-DG."
 ---
 
 <!-- Global site tag (gtag.js) - Google Analytics -->
@@ -14,16 +15,14 @@ lang: en
   gtag('config', 'G-8KLNNQVBZF');
 </script>
 
-# What is FE-Project?
+{% include home-intro.html %}
 
-<p>
-This project provides a library and sample programs for the discontinuous Galerkin methods (DGM). Furthermore, we provide an atmospheric model with a regional/global dynamical core based on DGM, SCALE-DG. 
-</p>
+## Overview
 
 ![Top Image]({{ '/assets/images/FE-project_top.png' | relative_url }})
 
 
-# Contributors
+## Contributors
 
 - Main developers
   - [Yuta Kawai](https://researchmap.jp/ykawai1988/?lang=english)<sup>*1</sup> 
@@ -34,7 +33,9 @@ This project provides a library and sample programs for the discontinuous Galerk
 
 Affiliation: *1: [RIKEN Center for Computational Science](http://www.r-ccs.riken.jp/en/), Kobe in Japan; 2: The university of Tokyo, Tokyo in Japan; *3: Nagoya University, Nagoya in Japan; 
 
-# Acknowledgements
+{% include home-cite.html %}
+
+## Acknowledgements
 
 This project is supported by 
 [Developing strategies for coupling high-order dynamical core and physics processes considering future high-resolution atmospheric simulations](https://kaken.nii.ac.jp/ja/grant/KAKENHI-PROJECT-25K17471/)(MEXT KAKENHI Grant Number 25K17471; FY2025-), 

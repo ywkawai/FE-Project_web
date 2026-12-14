@@ -7,6 +7,16 @@ general:
   volume: 18
   pages: 725-762
   doi: 10.5194/gmd-18-725-2025
+  bibtex: |
+    @article{Kawai2025GMD,
+      author  = {Kawai, Yuta and Tomita, Hirofumi},
+      title   = {Development of a high-order global dynamical core using the discontinuous {Galerkin} method for an atmospheric large-eddy simulation ({LES}) and proposal of test cases: {SCALE-DG} v0.8.0},
+      journal = {Geoscientific Model Development},
+      year    = {2025},
+      volume  = {18},
+      pages   = {725--762},
+      doi     = {10.5194/gmd-18-725-2025}
+    }
 
 - authors: Kawai, Y. and H. Tomita
   year: 2023
@@ -15,6 +25,16 @@ general:
   volume: 151
   pages: 1479-1508
   doi: 10.1175/MWR-D-22-0245.1
+  bibtex: |
+    @article{Kawai2023MWR,
+      author  = {Kawai, Yuta and Tomita, Hirofumi},
+      title   = {Numerical accuracy necessary for large-eddy simulation of planetary boundary layer turbulence using discontinuous {Galerkin} method},
+      journal = {Monthly Weather Review},
+      year    = {2023},
+      volume  = {151},
+      pages   = {1479--1508},
+      doi     = {10.1175/MWR-D-22-0245.1}
+    }
 
 papers:
 - authors: Y. Kawai, X. Ren, S. Nishizawa, T. Katagiri, H. Tomita, S.

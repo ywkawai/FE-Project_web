@@ -29,7 +29,7 @@ bundle exec jekyll serve   # http://localhost:4000/FE-Project_web/
 .
 ├── _config.yml          # サイト設定
 ├── Gemfile / Gemfile.lock
-├── index.md             # トップページ（概要、Contributors、Acknowledgements、Google Analytics タグ）
+├── index.md             # トップページ（Overview 図、Contributors、Acknowledgements、Google Analytics タグ）
 ├── _data/               # 更新頻度の高いデータ（YAML）→ 各ページが Liquid で読み込む
 │   ├── navis.yml          # ヘッダのナビゲーション項目
 │   ├── currentversion.yml # 最新リリースのバージョンと更新日
@@ -42,10 +42,11 @@ bundle exec jekyll serve   # http://localhost:4000/FE-Project_web/
 │   └── page.html          # default にページタイトルを付けたもの（ほぼ全サブページが使用）
 ├── _includes/
 │   ├── head.html / header.html / footer.html
+│   ├── home-intro.html    # トップページ上部（ヒーロー、3 枚のカード、最新リリース）
 │   ├── license.html       # ライセンス本文（License ページで include）
 │   └── mathjax-v3.html
 ├── css/main.scss          # スタイルの入口。デザイントークン（CSS 変数、ライト/ダーク）を定義
-├── _sass/                 # _base（要素の基本）、_layout（ヘッダ・フッタ）、_layout-scale（本文の見出し・動画）、_syntax-highlighting
+├── _sass/                 # _base（要素の基本）、_layout（ヘッダ・フッタ）、_layout-scale（本文の見出し・動画）、_home（トップページ）、_syntax-highlighting
 ├── assets/images/         # 画像
 ├── license/index.md       # License
 ├── download/index.md      # Download（ソース tar.gz リンク、旧版、履歴）
@@ -69,6 +70,19 @@ bundle exec jekyll serve   # http://localhost:4000/FE-Project_web/
 - ヘッダは上部に固定（sticky）。幅 800px 以下では CSS のみのハンバーガーメニュー（チェックボックス方式、JS なし）。
 - 現在のページのナビ項目には `is-active` クラスが付く（`page.url` の先頭一致で判定）。
 - ダークモードでは本文中の画像に白背景を敷く（図が白地前提のため）。
+
+## トップページの仕組み
+
+上から「ヒーロー → Key features → Simulation highlights → Latest release」は `_includes/home-intro.html`、
+その下の Overview / Contributors は `index.md` 本体、続く How to cite は `_includes/home-cite.html`、最後に Acknowledgements（`index.md`）。
+
+- ヒーローの説明文: `index.md` の front matter `lead:`
+- 「Download vX.Y.Z」ボタンと Latest release 欄: `_data/currentversion.yml` と `_data/history.yml` の先頭エントリから自動生成
+  （FElib の変更 3 件 + モデルの変更 1 件）。`history.yml` 先頭の `ver` が `currentversion.yml` と一致しないと変更点リストは出ない。
+- Key features の文言: `home-intro.html` に直接記述
+- Simulation highlights: `_data/gallery.yml` の `highlights:`（`movie:` は同ファイルの動画 ID のキー名）。
+  サムネイルは YouTube の `hq720.jpg` を正方形に切り抜いて表示。
+- How to cite: `_data/publications.yml` の `general:`。`bibtex:` を書くと BibTeX 表示とコピーボタンが付く。
 
 ## ナビゲーションの仕組み
 

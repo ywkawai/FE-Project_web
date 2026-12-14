@@ -4,7 +4,7 @@
  *  - top page (`default` layout): h1 is used for sections
  */
 .page-content {
-    h1:not(.post-title),
+    h1:not(.post-title):not(.hero-title),
     h2 {
         font-size: 1.625rem;
         margin-top: $spacing-unit * 1.5;
@@ -34,7 +34,6 @@
     }
 
     // No extra space above the very first heading of a page
-    .wrapper > h1:first-of-type,
     .post-content > h2:first-child {
         margin-top: 0;
     }
