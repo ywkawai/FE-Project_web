@@ -1,67 +1,52 @@
 {% comment %}
   Top page intro: hero, key features, simulation highlights, and latest release.
-  - Hero lead text:        `lead:` in index.md front matter
+  - Hero lead text:        `lead:` in index.md / ja/index.md front matter
+  - Headings, features:    _data/i18n.yml
   - Version / release:     _data/currentversion.yml, _data/history.yml
   - Simulation highlights: `highlights:` in _data/gallery.yml
 {% endcomment %}
+{% assign t = site.data.i18n[page.lang] | default: site.data.i18n.en %}
+{% if page.lang == 'ja' %}{% assign prefix = '/ja' %}{% else %}{% assign prefix = '' %}{% endif %}
 {% assign ver = site.data.currentversion.version %}
 {% assign latest = site.data.history.first %}
 
 <section class="hero">
-  <p class="hero-eyebrow">Discontinuous Galerkin library &amp; atmospheric model</p>
+  <p class="hero-eyebrow">{{ t.tagline }}</p>
   <h1 class="hero-title">FE-Project</h1>
   <p class="hero-lead">{{ page.lead }}</p>
   <div class="hero-actions">
-    <a class="btn btn-primary" href="{{ '/download/' | relative_url }}">Download v{{ ver }}</a>
-    <a class="btn btn-secondary" href="{{ '/documents/' | relative_url }}">Documents</a>
+    <a class="btn btn-primary" href="{{ '/download/' | prepend: prefix | relative_url }}">{{ t.download }} v{{ ver }}</a>
+    <a class="btn btn-secondary" href="{{ '/documents/' | prepend: prefix | relative_url }}">{{ t.documents }}</a>
     <a class="btn btn-secondary" href="https://github.com/ywkawai/FE-Project">GitHub</a>
   </div>
 </section>
 
 <section class="home-section">
-  <h2>Key features</h2>
+  <h2>{{ t.key_features }}</h2>
   <ul class="feature-grid">
+    {% for f in t.features %}
     <li>
-      <strong>High-order accuracy</strong>
-      <span>Nodal DGM with an arbitrary polynomial order</span>
+      <strong>{{ f.title }}</strong>
+      <span>{{ f.text }}</span>
     </li>
-    <li>
-      <strong>Regional &amp; global</strong>
-      <span>3D regional and cubed-sphere global domains with terrain</span>
-    </li>
-    <li>
-      <strong>Flexible time stepping</strong>
-      <span>Fully explicit (HEVE) and HEVI Runge&ndash;Kutta schemes</span>
-    </li>
-    <li>
-      <strong>Physics</strong>
-      <span>SCALE library physics and simplified schemes for idealized studies</span>
-    </li>
-    <li>
-      <strong>Parallel &amp; GPU</strong>
-      <span>MPI + OpenMP parallelization and OpenACC GPU support</span>
-    </li>
-    <li>
-      <strong>Benchmark test cases</strong>
-      <span>A variety of idealized regional and global test cases</span>
-    </li>
+    {% endfor %}
   </ul>
-  <a class="section-more" href="{{ '/scale-dg/' | relative_url }}">More about SCALE-DG &rarr;</a>
+  <a class="section-more" href="{{ '/scale-dg/' | prepend: prefix | relative_url }}">{{ t.more_scale_dg }} &rarr;</a>
 </section>
 
 <section class="home-section">
-  <h2>Simulation highlights</h2>
+  <h2>{{ t.highlights }}</h2>
   <ul class="sim-grid">
     {% for h in site.data.gallery.highlights %}
     <li>{% include sim-card.html item=h %}</li>
     {% endfor %}
   </ul>
-  <a class="section-more" href="{{ '/gallery/' | relative_url }}">See the gallery &rarr;</a>
+  <a class="section-more" href="{{ '/gallery/' | prepend: prefix | relative_url }}">{{ t.see_gallery }} &rarr;</a>
 </section>
 
-<section class="release-box" aria-label="Latest release">
+<section class="release-box" aria-label="{{ t.latest_release }}">
   <div class="release-box-head">
-    <span class="release-badge">Latest release</span>
+    <span class="release-badge">{{ t.latest_release }}</span>
     <strong>v{{ ver }}</strong>
     <span class="release-date">{{ site.data.currentversion.update }}</span>
   </div>
@@ -72,5 +57,5 @@
     {% for item in latest.item_model %}{% if shown < 4 %}<li>{{ item }}</li>{% assign shown = shown | plus: 1 %}{% endif %}{% endfor %}
   </ul>
   {% endif %}
-  <a class="section-more" href="{{ '/download/#history' | relative_url }}">Full release history &rarr;</a>
+  <a class="section-more" href="{{ '/download/#history' | prepend: prefix | relative_url }}">{{ t.full_history }} &rarr;</a>
 </section>

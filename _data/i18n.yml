@@ -1,0 +1,75 @@
+# Text used in _includes/ for each language (selected by `lang:` in the front matter; default: en).
+# HTML is allowed. Keep the same keys in `en` and `ja`.
+en:
+  nav_label: Main navigation
+  menu_label: Toggle menu
+  tagline: Discontinuous Galerkin library &amp; atmospheric model
+  download: Download
+  documents: Documents
+  rccs_url: https://www.r-ccs.riken.jp/en/
+  key_features: Key features
+  features:
+    - title: High-order accuracy
+      text: Nodal DGM with an arbitrary polynomial order
+    - title: Regional &amp; global
+      text: 3D regional and cubed-sphere global domains with terrain
+    - title: Flexible time stepping
+      text: Fully explicit (HEVE) and HEVI Runge&ndash;Kutta schemes
+    - title: Physics
+      text: SCALE library physics and simplified schemes for idealized studies
+    - title: Parallel &amp; GPU
+      text: MPI + OpenMP parallelization and OpenACC GPU support
+    - title: Benchmark test cases
+      text: A variety of idealized regional and global test cases
+  more_scale_dg: More about SCALE-DG
+  highlights: Simulation highlights
+  see_gallery: See the gallery
+  latest_release: Latest release
+  full_history: Full release history
+  how_to_cite: How to cite
+  cite_request: If you use FE-Project or SCALE-DG in your research, please cite the following papers.
+  copy: Copy
+  copied: Copied!
+  coming_soon: Coming soon
+  paper_count_one: " paper"
+  paper_count_many: " papers"
+  history_sample: Sample programs using FElib
+  history_model: Models using FElib
+  history_others: Others
+
+ja:
+  nav_label: メインナビゲーション
+  menu_label: メニューの開閉
+  tagline: 不連続ガラーキン法ライブラリと大気モデル
+  download: ダウンロード
+  documents: ドキュメント
+  rccs_url: https://www.r-ccs.riken.jp/
+  key_features: 主な特徴
+  features:
+    - title: 高次精度
+      text: 任意の多項式次数を選べる節点型 DGM
+    - title: 領域・全球
+      text: 地形を考慮した3次元領域計算と、立方球面格子による全球計算
+    - title: 柔軟な時間積分
+      text: 完全陽解法 (HEVE) と水平陽・鉛直陰解法 (HEVI) のルンゲ・クッタスキーム
+    - title: 物理過程
+      text: SCALE ライブラリの物理過程と、理想実験向けの簡略化スキーム
+    - title: 並列計算・GPU
+      text: MPI + OpenMP による並列化と、OpenACC による GPU 対応
+    - title: ベンチマークテスト
+      text: 領域・全球の多様な理想実験
+  more_scale_dg: SCALE-DG の詳細
+  highlights: シミュレーション例
+  see_gallery: ギャラリーを見る
+  latest_release: 最新リリース
+  full_history: すべての変更履歴
+  how_to_cite: 引用方法
+  cite_request: 研究で FE-Project または SCALE-DG を利用された場合は、以下の論文を引用してください。
+  copy: コピー
+  copied: コピーしました
+  coming_soon: 準備中
+  paper_count_one: " 件"
+  paper_count_many: " 件"
+  history_sample: FElib を用いたサンプルプログラム
+  history_model: FElib を用いたモデル
+  history_others: その他

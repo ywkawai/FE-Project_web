@@ -1,0 +1,14 @@
+{% comment %}
+  Sets en_url / ja_url (URLs of this page in each language) and has_translation (true if both pages exist).
+  A Japanese page is placed at ja/<same path as the English page>.
+{% endcomment %}
+{% if page.lang == "ja" %}
+  {% assign ja_url = page.url %}
+  {% assign en_url = page.url | replace_first: "/ja/", "/" %}
+{% else %}
+  {% assign en_url = page.url %}
+  {% assign ja_url = page.url | prepend: "/ja" %}
+{% endif %}
+{% assign en_page = site.pages | where: "url", en_url | first %}
+{% assign ja_page = site.pages | where: "url", ja_url | first %}
+{% if en_page and ja_page %}{% assign has_translation = true %}{% else %}{% assign has_translation = false %}{% endif %}

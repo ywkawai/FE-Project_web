@@ -1,0 +1,30 @@
+{% assign t = site.data.i18n[page.lang] | default: site.data.i18n.en %}
+{% for ver in site.data.history %}
+<details>
+  <summary>
+    {{ ver.ver }} ( {{ ver.type }} from {{ ver.prev }} )
+  </summary>
+  <div>
+    <ul>
+    <li>FElib<ul>{% for item in ver.item_felib %}
+      <li>{{ item }}</li>
+  {% endfor %}</ul></li>
+    </ul>
+    <ul>
+    <li>{{ t.history_sample }}<ul>{% for item in ver.item_sample %}
+      <li>{{ item }}</li>
+  {% endfor %}</ul></li>
+    </ul>
+    <ul>
+    <li>{{ t.history_model }}<ul>{% for item in ver.item_model %}
+      <li>{{ item }}</li>
+  {% endfor %}</ul></li>
+    </ul>
+    <ul>
+    <li>{{ t.history_others }}<ul>{% for item in ver.item_others %}
+      <li>{{ item }}</li>
+  {% endfor %}</ul></li>
+    </ul> 
+  </div>
+</details>
+{% endfor %}

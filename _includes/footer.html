@@ -1,11 +1,13 @@
+{% assign t = site.data.i18n[page.lang] | default: site.data.i18n.en %}
+{% if page.lang == 'ja' %}{% assign prefix = '/ja' %}{% else %}{% assign prefix = '' %}{% endif %}
 <footer class="site-footer">
 
   <div class="wrapper">
 
     <ul class="footer-links">
       <li><a href="https://github.com/ywkawai/FE-Project">GitHub</a></li>
-      <li><a href="{{ '/documents/' | relative_url }}">Documents</a></li>
-      <li><a href="https://www.r-ccs.riken.jp/en/">RIKEN R-CCS</a></li>
+      <li><a href="{{ '/documents/' | prepend: prefix | relative_url }}">{{ t.documents }}</a></li>
+      <li><a href="{{ t.rccs_url }}">RIKEN R-CCS</a></li>
     </ul>
 
     <p class="footer-copyright">&copy; 2019-2026 FE-Project and Team SCALE All Rights Reserved.</p>

@@ -1,0 +1,11 @@
+{% comment %} All publications grouped by year. Usage: {% raw %}{% include pub-list.html papers=papers %}{% endraw %} {% endcomment %}
+{% assign t = site.data.i18n[page.lang] | default: site.data.i18n.en %}
+{% assign groups = include.papers | group_by: "year" %}
+{% for g in groups %}
+<h3 class="pub-year">{{ g.name }} <small>{{ g.items.size }}{% if g.items.size == 1 %}{{ t.paper_count_one }}{% else %}{{ t.paper_count_many }}{% endif %}</small></h3>
+<ul class="pub-list">
+{% for paper in g.items %}
+  <li>{% include pub-card.html paper=paper %}</li>
+{% endfor %}
+</ul>
+{% endfor %}

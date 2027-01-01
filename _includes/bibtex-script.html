@@ -1,10 +1,11 @@
+{% assign t = site.data.i18n[page.lang] | default: site.data.i18n.en %}
 <script>
   document.querySelectorAll('.cite-bibtex .copy-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var text = btn.parentNode.querySelector('pre').innerText;
       navigator.clipboard.writeText(text).then(function () {
-        btn.textContent = 'Copied!';
-        setTimeout(function () { btn.textContent = 'Copy'; }, 1500);
+        btn.textContent = {{ t.copied | jsonify }};
+        setTimeout(function () { btn.textContent = {{ t.copy | jsonify }}; }, 1500);
       });
     });
   });

@@ -43,6 +43,8 @@ bundle exec jekyll serve   # http://localhost:4000/FE-Project_web/
 │   ├── oldversions.yml    # 旧バージョン一覧（Download ページ）
 │   ├── history.yml        # リリース履歴（Download ページの History）
 │   ├── publications.yml   # 文献リスト（general / papers）
+│   ├── i18n.yml           # _includes で使う英語・日本語の文言
+│   ├── documents.yml      # Documents ページに載せるバージョン（英日共通）
 │   └── gallery.yml        # YouTube 動画 ID、トップの highlights、Gallery 一覧の catalog
 ├── _layouts/
 │   ├── default.html       # head + header + 本文 + footer + MathJax
@@ -59,6 +61,7 @@ bundle exec jekyll serve   # http://localhost:4000/FE-Project_web/
 ├── css/main.scss          # スタイルの入口。デザイントークン（CSS 変数、ライト/ダーク）を定義
 ├── _sass/                 # _base（要素の基本）、_layout（ヘッダ・フッタ）、_layout-scale（本文の見出し・動画）、_cards（共通カード）、_home（トップページ）、_syntax-highlighting
 ├── assets/images/         # 画像
+├── ja/                    # 日本語ページ（英語ページと同じパスで配置）
 ├── license/index.md       # License
 ├── download/index.md      # Download（ソース tar.gz リンク、旧版、履歴）
 ├── documents/
@@ -78,7 +81,7 @@ bundle exec jekyll serve   # http://localhost:4000/FE-Project_web/
 - 色・フォント・角丸などは `css/main.scss` の `:root` に CSS 変数（`--c-*`, `--font-*` など）として定義。
   ダークモードは `@media (prefers-color-scheme: dark)` で同じ変数を上書きして OS の設定に追従する。
 - 色を追加・変更するときは、各 SCSS に直接色を書かず、この変数を使う。
-- ヘッダは上部に固定（sticky）。幅 800px 以下では CSS のみのハンバーガーメニュー（チェックボックス方式、JS なし）。
+- ヘッダは上部に固定（sticky）。幅 960px 以下では CSS のみのハンバーガーメニュー（チェックボックス方式、JS なし）。
 - 現在のページのナビ項目には `is-active` クラスが付く（`page.url` の先頭一致で判定）。
 - ダークモードでは本文中の画像に白背景を敷く（図が白地前提のため）。
 
@@ -87,13 +90,28 @@ bundle exec jekyll serve   # http://localhost:4000/FE-Project_web/
 上から「ヒーロー → Key features → Simulation highlights → Latest release」は `_includes/home-intro.html`、
 その下の Overview / Contributors は `index.md` 本体、続く How to cite は `_includes/home-cite.html`、最後に Acknowledgements（`index.md`）。
 
-- ヒーローの説明文: `index.md` の front matter `lead:`
+- ヒーローの説明文: `index.md` / `ja/index.md` の front matter `lead:`
 - 「Download vX.Y.Z」ボタンと Latest release 欄: `_data/currentversion.yml` と `_data/history.yml` の先頭エントリから自動生成
   （FElib の変更 3 件 + モデルの変更 1 件）。`history.yml` 先頭の `ver` が `currentversion.yml` と一致しないと変更点リストは出ない。
-- Key features の文言: `home-intro.html` に直接記述
+- Key features の文言: `_data/i18n.yml` の `features:`（英日それぞれ）
 - Simulation highlights: `_data/gallery.yml` の `highlights:`（`movie:` は同ファイルの動画 ID のキー名）。
   サムネイルは YouTube の `hq720.jpg` を正方形に切り抜いて表示。
 - How to cite: `_data/publications.yml` の `general:`。`bibtex:` を書くと BibTeX 表示とコピーボタンが付く。
+
+## 日本語ページの仕組み
+
+SCALE の Web サイトと同じく、`ja/<英語ページと同じパス>` に置き、front matter に `lang: ja` を書く
+（例: `documents/install.md` → `ja/documents/install.md`）。`lang` のないページは英語として扱う。
+
+- ヘッダの「日本語 / English」リンクと `hreflang` は、英日両方のページがあるときだけ出力される（`_includes/lang-urls.html`）。
+- ヘッダ・フッタ・トップページなど共通部分の文言は `_data/i18n.yml`、ナビの項目名は `navis.yml` の `name_ja`。
+- Gallery の文言は `gallery.yml` の `*_ja`。カードは `/ja/` 側にページがあればそこへ、なければ「英語」の印を付けて英語ページへリンクする。
+  `planned` を変更したら `planned_ja` も変更する。
+- 見出しには英語ページと同じ ID を `{#history}` のように明示する。
+- サイト内リンクは `/ja/...` を指定する。画像やソースファイルは複製せず英語側のものを使う。
+- ライセンス条文、文献の書誌情報、リリース履歴の各項目は英語のまま。
+- 英語ページの本文を変更したら、対応する `ja/` のページも更新する。
+- Gallery の各実験ページ（simple 3 件、regional 4 件）は英語版のみとする（日本語版は一覧ページだけ）。
 
 ## ナビゲーションの仕組み
 
@@ -103,15 +121,15 @@ bundle exec jekyll serve   # http://localhost:4000/FE-Project_web/
 - `path` 指定あり → `/<path>/`
 - それ以外 → `/<name を小文字化>/`（例: `Documents` → `/documents/`）
 
-新しいページを追加するときは、ディレクトリ `<name>/index.md`（`layout: page`）を作り、`navis.yml` に項目を追加する。
+新しいページを追加するときは、ディレクトリ `<name>/index.md`（`layout: page`）を作り、`navis.yml` に項目（`name_ja` も）を追加する。日本語ページは `ja/<name>/index.md` に作る。
 
 ## よくある更新作業
 
 | 作業 | 編集するファイル |
 |---|---|
-| 新バージョンのリリース | `_data/currentversion.yml`（version, update）、前バージョンを `_data/oldversions.yml` の先頭へ追加、`_data/history.yml` の先頭に変更点を追加、`documents/index.md` の `versions` |
+| 新バージョンのリリース | `_data/currentversion.yml`（version, update）、前バージョンを `_data/oldversions.yml` の先頭へ追加、`_data/history.yml` の先頭に変更点を追加、`_data/documents.yml` の `versions`（いずれも英日共通） |
 | 論文の追加 | `_data/publications.yml`（`general` または `papers`、年の新しい順。`lang: ja` のものは英語リストから除外） |
-| 謝辞・貢献者の更新 | `index.md` |
+| 謝辞・貢献者の更新 | `index.md` と `ja/index.md` |
 | Gallery の動画差し替え | `_data/gallery.yml`（YouTube 動画 ID） |
 | Gallery に実験ページを追加 | ページを作成し、`_data/gallery.yml` の `catalog:` で該当セクションの `planned` から `items` へ移す（title, caption, page, movie。サムネイルが hq720 で取れない動画は `thumb: hqdefault`） |
 | フッターの著作権年 | `_includes/footer.html` |

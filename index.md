@@ -5,15 +5,7 @@ lang: en
 lead: "This project provides a library and sample programs for the discontinuous Galerkin methods (DGM). Furthermore, we provide an atmospheric model with a regional/global dynamical core based on DGM, SCALE-DG."
 ---
 
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-8KLNNQVBZF"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-8KLNNQVBZF');
-</script>
+{% include analytics.html %}
 
 {% include home-intro.html %}
 

@@ -1,9 +1,10 @@
 {% comment %}
   Top page "How to cite": `general:` in _data/publications.yml (with `bibtex:`).
 {% endcomment %}
+{% assign t = site.data.i18n[page.lang] | default: site.data.i18n.en %}
 <section class="home-section">
-  <h2>How to cite</h2>
-  <p>If you use FE-Project or SCALE-DG in your research, please cite the following papers.</p>
+  <h2>{{ t.how_to_cite }}</h2>
+  <p>{{ t.cite_request }}</p>
   <ol class="cite-list">
     {% for paper in site.data.publications.general %}
     <li class="cite-item">

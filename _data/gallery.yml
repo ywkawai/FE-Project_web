@@ -9,19 +9,27 @@ mountain_wave_linear_hydrostatic_movie_id: "TJ3Vpm8NcSc"
 # Simulations shown on the top page (movie: a key of this file)
 highlights:
   - title: Baroclinic wave
+    title_ja: 傾圧波
     caption: Idealized baroclinic instability
+    caption_ja: 傾圧不安定の理想実験
     page: /gallery/regional/baroclinic_instability/
     movie: barocwavetest_movie_id
   - title: PBL turbulence
+    title_ja: 境界層乱流
     caption: Large-eddy simulation of planetary boundary layer turbulence
+    caption_ja: 惑星境界層乱流のラージ・エディ・シミュレーション
     page: /gallery/regional/planetary_boundary_layer_tb/
     movie: pbl_turbulence_movie_id
   - title: Mountain wave
+    title_ja: 山岳波
     caption: Linear hydrostatic mountain wave
+    caption_ja: 線形静力学山岳波
     page: /gallery/regional/mountain_wave/
     movie: mountain_wave_linear_hydrostatic_movie_id
   - title: Rising warm bubble
+    title_ja: 暖気泡の上昇
     caption: Robert smooth bubble test
+    caption_ja: Robert の滑らかな暖気泡テスト
     page: /gallery/regional/rising_warm_bubble/
     movie: rising_warm_bubble_movie_id
 
@@ -29,42 +37,62 @@ highlights:
 #   items:   experiments with a page (shown as cards; movie: a key of this file,
 #            thumb: YouTube thumbnail name, default hq720)
 #   planned: experiments not yet published (shown as "coming soon")
+#   *_ja:    Japanese text shown on the pages under /ja/
 catalog:
   - section: Simple examples and source codes
+    section_ja: 簡単な例とソースコード
     items:
       - title: Linear advection (1D)
+        title_ja: 線形移流（1次元）
         caption: Fortran source, configuration, and visualization script
+        caption_ja: Fortran ソース、設定ファイル、可視化スクリプト
         page: /gallery/simple/linear_advection_1d/
         movie: 1d_linear_advection_movie_id
         thumb: hqdefault
       - title: Linear advection (2D plane)
+        title_ja: 線形移流（2次元平面）
         caption: Fortran source, configuration, and visualization script
+        caption_ja: Fortran ソース、設定ファイル、可視化スクリプト
         page: /gallery/simple/linear_advection_2d/
         movie: 2d_linear_advection_movie_id
       - title: Linear advection-diffusion (1D)
+        title_ja: 線形移流拡散（1次元）
         caption: Fortran source, configuration, and visualization script
+        caption_ja: Fortran ソース、設定ファイル、可視化スクリプト
         page: /gallery/simple/linear_adv_diffusion_1d/
         movie: 1d_linear_advdiff_movie_id
     planned:
       - Linear advection (3D plane, 2D global, 3D global)
       - Euler equation
+    planned_ja:
+      - 線形移流（3次元平面、2次元全球、3次元全球）
+      - オイラー方程式
 
   - section: Simulations with regional domains using SCALE-DG
+    section_ja: SCALE-DG による領域実験
     items:
       - title: Rising warm bubble
+        title_ja: 暖気泡の上昇
         caption: Robert smooth bubble test
+        caption_ja: Robert の滑らかな暖気泡テスト
         page: /gallery/regional/rising_warm_bubble/
         movie: rising_warm_bubble_movie_id
       - title: Mountain wave
+        title_ja: 山岳波
         caption: Linear hydrostatic mountain wave
+        caption_ja: 線形静力学山岳波
         page: /gallery/regional/mountain_wave/
         movie: mountain_wave_linear_hydrostatic_movie_id
       - title: PBL turbulence
+        title_ja: 境界層乱流
         caption: Large-eddy simulation of planetary boundary layer turbulence
+        caption_ja: 惑星境界層乱流のラージ・エディ・シミュレーション
         page: /gallery/regional/planetary_boundary_layer_tb/
         movie: pbl_turbulence_movie_id
       - title: Baroclinic wave
+        title_ja: 傾圧波
         caption: Idealized baroclinic instability
+        caption_ja: 傾圧不安定の理想実験
         page: /gallery/regional/baroclinic_instability/
         movie: barocwavetest_movie_id
     planned:
@@ -73,8 +101,15 @@ catalog:
       - Inertia gravity wave
       - Density current
       - Kelvin Helmholtz wave
+    planned_ja:
+      - トレーサー移流
+      - 音波
+      - 慣性重力波
+      - 重力流
+      - ケルビン・ヘルムホルツ波
 
   - section: Simulations with global domains using SCALE-DG
+    section_ja: SCALE-DG による全球実験
     planned:
       - Tracer advection
       - Sound wave
@@ -83,8 +118,17 @@ catalog:
       - Equatorial wave
       - Baroclinic wave
       - Held Suarez test
+    planned_ja:
+      - トレーサー移流
+      - 音波
+      - 慣性重力波
+      - 山岳波
+      - 赤道波
+      - 傾圧波
+      - Held-Suarez テスト
 
   - section: Simulations using global shallow water DG model
+    section_ja: 全球浅水 DG モデルによる実験
     planned:
       - "Williamson (1992) case 1: advection of cosine bell"
       - "Williamson (1992) case 2: steady state of nonlinear zonal geostrophic flow"
@@ -92,3 +136,10 @@ catalog:
       - "Williamson (1992) case 6: Rossby-Haurwitz wave"
       - Barotropic instability
       - Cross polar flow
+    planned_ja:
+      - "Williamson (1992) ケース1: コサインベルの移流"
+      - "Williamson (1992) ケース2: 非線形帯状地衡流の定常状態"
+      - "Williamson (1992) ケース5: 孤立峰を越える帯状流"
+      - "Williamson (1992) ケース6: ロスビー・ハウルヴィッツ波"
+      - 順圧不安定
+      - 極を横切る流れ

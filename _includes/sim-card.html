@@ -1,14 +1,27 @@
 {% comment %}
   Simulation card with a YouTube thumbnail.
-  Usage: {% include sim-card.html item=h %}
-  item fields: title, caption, page, movie (a key of _data/gallery.yml), thumb (optional, default hq720)
+  Usage: {% raw %}{% include sim-card.html item=h %}{% endraw %}
+  item fields: title, caption, page, movie (a key of _data/gallery.yml), thumb (optional, default hq720),
+               title_ja, caption_ja (used on Japanese pages)
+  On Japanese pages the card links to /ja/<page> if it exists, otherwise to the English page with a badge.
 {% endcomment %}
 {% assign movie_id = site.data.gallery[include.item.movie] %}
 {% assign thumb = include.item.thumb | default: "hq720" %}
-<a class="sim-card" href="{{ include.item.page | relative_url }}">
+{% assign card_page = include.item.page %}
+{% assign card_title = include.item.title %}
+{% assign card_caption = include.item.caption %}
+{% assign card_en_only = false %}
+{% if page.lang == "ja" %}
+  {% assign card_title = include.item.title_ja | default: card_title %}
+  {% assign card_caption = include.item.caption_ja | default: card_caption %}
+  {% assign card_page_ja = card_page | prepend: "/ja" %}
+  {% assign card_found = site.pages | where: "url", card_page_ja | first %}
+  {% if card_found %}{% assign card_page = card_page_ja %}{% else %}{% assign card_en_only = true %}{% endif %}
+{% endif %}
+<a class="sim-card" href="{{ card_page | relative_url }}"{% if card_en_only %} hreflang="en"{% endif %}>
   <span class="sim-thumb">
     <img src="https://i.ytimg.com/vi/{{ movie_id }}/{{ thumb }}.jpg" alt="" loading="lazy">
   </span>
-  <strong>{{ include.item.title }}</strong>
-  <span>{{ include.item.caption }}</span>
+  <strong>{{ card_title }}{% if card_en_only %} <small class="lang-badge">英語</small>{% endif %}</strong>
+  <span>{{ card_caption }}</span>
 </a>

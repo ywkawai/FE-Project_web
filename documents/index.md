@@ -8,7 +8,7 @@ title: Documents
 {% endcomment %}
 {% assign dlsite = "https://www.gfd-dennou.org/member/ykawai/work/SCALE-DG/doc/" %}
 
-{% assign versions = "1.2.0" | split: "," %}
+{% assign versions = site.data.documents.versions %}
 
 
 ## FE-Project documents

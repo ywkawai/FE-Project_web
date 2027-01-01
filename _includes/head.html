@@ -9,6 +9,13 @@
   {% seo %}
   <meta name="Keywords" content="FE-Project,DGM,SCALE-DG,scale,library,riken">
 
+  {% include lang-urls.html %}
+  {% if has_translation %}
+  <link rel="alternate" hreflang="en" href="{{ en_url | absolute_url }}">
+  <link rel="alternate" hreflang="ja" href="{{ ja_url | absolute_url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ en_url | absolute_url }}">
+  {% endif %}
+
   {% comment %} Icons are made from the SCALE-DG logo {% endcomment %}
   <link rel="icon" href="{{ '/assets/images/favicon-32.png' | relative_url }}" type="image/png" sizes="32x32">
   <link rel="icon" href="{{ '/assets/images/favicon-192.png' | relative_url }}" type="image/png" sizes="192x192">

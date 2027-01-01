@@ -33,7 +33,30 @@
     }
 }
 
+// Link to the same page in the other language
+.lang-switch {
+    flex-shrink: 0;
+    padding: 4px 10px;
+    border: 1px solid var(--c-border);
+    border-radius: 6px;
+    font-size: var(--fs-small);
+    white-space: nowrap;
+
+    &,
+    &:visited {
+        color: var(--c-text-muted);
+    }
+
+    &:hover {
+        color: var(--c-brand);
+        border-color: var(--c-brand);
+        text-decoration: none;
+    }
+}
+
 .site-nav {
+    margin-left: auto;
+
     .nav-toggle,
     .menu-icon {
         display: none;
@@ -66,7 +89,7 @@
     }
 
     // Collapse into a hamburger menu on narrow screens (CSS only, no JS)
-    @include media-query($on-laptop) {
+    @include media-query($on-nav) {
         .menu-icon {
             display: flex;
             align-items: center;

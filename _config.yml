@@ -43,6 +43,12 @@ defaults:
       path: ""
     values:
       image: /assets/images/FE-project_top.png
+  # Japanese pages (ja/); each page also needs `lang: ja` in its front matter
+  - scope:
+      path: "ja"
+    values:
+      description: >-
+        FE-Project は、不連続ガラーキン法 (DGM) のライブラリとサンプルプログラム、および DGM に基づく領域・全球力学コアを備えた大気モデル SCALE-DG を提供しています。
 
 # Files that must not be published.
 # Note: this list replaces Jekyll's default exclude list, so the defaults are repeated here.

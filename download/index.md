@@ -30,35 +30,7 @@ Version : {{ ver }}
 
 ### History
 
-{% for ver in site.data.history %}
-<details>
-  <summary>
-    {{ ver.ver }} ( {{ ver.type }} from {{ ver.prev }} )
-  </summary>
-  <div>
-    <ul>
-    <li>FElib<ul>{% for item in ver.item_felib %}
-      <li>{{ item }}</li>
-  {% endfor %}</ul></li>
-    </ul>
-    <ul>
-    <li>Sample programs using FElib<ul>{% for item in ver.item_sample %}
-      <li>{{ item }}</li>
-  {% endfor %}</ul></li>
-    </ul>
-    <ul>
-    <li>Models using FElib<ul>{% for item in ver.item_model %}
-      <li>{{ item }}</li>
-  {% endfor %}</ul></li>
-    </ul>
-    <ul>
-    <li>Others<ul>{% for item in ver.item_others %}
-      <li>{{ item }}</li>
-  {% endfor %}</ul></li>
-    </ul> 
-  </div>
-</details>
-{% endfor %}
+{% include release-history.html %}
 
 
 ## Documents

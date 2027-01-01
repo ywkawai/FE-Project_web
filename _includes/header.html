@@ -1,11 +1,14 @@
+{% assign t = site.data.i18n[page.lang] | default: site.data.i18n.en %}
+{% include lang-urls.html %}
+{% if page.lang == "ja" %}{% assign prefix = "/ja" %}{% else %}{% assign prefix = "" %}{% endif %}
 <header class="site-header">
 
   <div class="wrapper">
 
-    <a class="site-title" href="{{ '/' | relative_url }}">FE-Project</a>
+    <a class="site-title" href="{{ '/' | prepend: prefix | relative_url }}">FE-Project</a>
 
-    <nav class="site-nav" aria-label="Main navigation">
-      <input type="checkbox" id="nav-toggle" class="nav-toggle visually-hidden" aria-label="Toggle menu">
+    <nav class="site-nav" aria-label="{{ t.nav_label }}">
+      <input type="checkbox" id="nav-toggle" class="nav-toggle visually-hidden" aria-label="{{ t.menu_label }}">
       <label for="nav-toggle" class="menu-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <path d="M4 6h16M4 12h16M4 18h16"/>
@@ -23,15 +26,23 @@
           {% endif %}
 
           {% if link == "/" %}
-            {% if page.url == "/" or page.url == "/index.html" %}{% assign active = true %}{% else %}{% assign active = false %}{% endif %}
+            {% if en_url == "/" %}{% assign active = true %}{% else %}{% assign active = false %}{% endif %}
           {% else %}
-            {% assign url_head = page.url | slice: 0, link.size %}
+            {% assign url_head = en_url | slice: 0, link.size %}
             {% if url_head == link %}{% assign active = true %}{% else %}{% assign active = false %}{% endif %}
           {% endif %}
-        <a class="page-link{% if active %} is-active{% endif %}" href="{{ link | relative_url }}"{% if active %} aria-current="page"{% endif %}>{{ my_page.name }}</a>
+        <a class="page-link{% if active %} is-active{% endif %}" href="{{ link | prepend: prefix | relative_url }}"{% if active %} aria-current="page"{% endif %}>{% if page.lang == "ja" %}{{ my_page.name_ja | default: my_page.name }}{% else %}{{ my_page.name }}{% endif %}</a>
         {% endfor %}
       </div>
     </nav>
+
+    {% if has_translation %}
+      {% if page.lang == "ja" %}
+    <a class="lang-switch" href="{{ en_url | relative_url }}" lang="en" hreflang="en">English</a>
+      {% else %}
+    <a class="lang-switch" href="{{ ja_url | relative_url }}" lang="ja" hreflang="ja">日本語</a>
+      {% endif %}
+    {% endif %}
 
   </div>
 

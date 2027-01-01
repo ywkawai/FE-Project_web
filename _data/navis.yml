@@ -1,11 +1,15 @@
 - name: Top
+  name_ja: トップ
   top: true
 
 - name: License
+  name_ja: ライセンス
 
 - name: Download
+  name_ja: ダウンロード
 
 - name: Documents
+  name_ja: ドキュメント
 
 - name: SCALE-DG
   path: scale-dg
@@ -14,5 +18,8 @@
 #  path: scale-dg-shallow-water
 
 - name: Gallery
+  name_ja: ギャラリー
 - name: Publications
+  name_ja: 文献
 - name: Links
+  name_ja: リンク

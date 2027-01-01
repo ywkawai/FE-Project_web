@@ -1,0 +1,28 @@
+{% comment %} The list of experiments is defined in `catalog:` of _data/gallery.yml {% endcomment %}
+{% assign t = site.data.i18n[page.lang] | default: site.data.i18n.en %}
+{% for sec in site.data.gallery.catalog %}
+{% assign section = sec.section %}
+{% assign planned = sec.planned %}
+{% if page.lang == "ja" %}
+{% assign section = sec.section_ja | default: section %}
+{% assign planned = sec.planned_ja | default: planned %}
+{% endif %}
+<section class="gallery-section">
+  <h2>{{ section }}</h2>
+  {% if sec.items %}
+  <ul class="sim-grid">
+    {% for item in sec.items %}
+    <li>{% include sim-card.html item=item %}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% if planned %}
+  <div class="planned">
+    <span>{{ t.coming_soon }}</span>
+    <ul class="planned-list">
+      {% for p in planned %}<li>{{ p }}</li>{% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+</section>
+{% endfor %}
