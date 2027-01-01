@@ -30,7 +30,7 @@ SCALE-DG の解説文書
 SCALE-DG のユーザーズガイド
 
 {% for ver in versions %}
-* [scale_dg_users_guide_En.v{{ ver }}.pdf]({{ dlsite }}/scale_dg_users_guide_v{{ ver }}.pdf)
+* [scale_dg_users_guide_En.v{{ ver }}.pdf]({{ dlsite }}/scale_dg_users_guide_ja_v{{ ver }}.pdf)
 {% endfor %}
 
 ### インストール手順 {#install-document}
